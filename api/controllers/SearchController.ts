@@ -48,7 +48,7 @@ export async function quickSearch(req: RedstoneRequest, res: RedstoneResponse) {
     return res.status(400).json({ message: 'Missing parameter: q.' });
   }
 
-  const types = ((req.query.types as string) || 'event,tag')
+  const types = decodeOnce((req.query.types as string) || 'event,tag')
     .split(',').map(t => t.trim()).filter(t => QUICK_TYPES.includes(t));
   const limit = parseInt(req.query.limit as string || '20', 10);
   const offset = parseInt(req.query.offset as string || '0', 10);
