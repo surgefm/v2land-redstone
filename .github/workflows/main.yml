@@ -1,37 +1,57 @@
-# This is a basic workflow to help you get started with Actions
+name: Build and publish image
 
-name: CI
-
-# Controls when the workflow will run
+# On every push to master, build the backend and publish it to GitHub's
+# container registry. The production droplet checks for a new image every
+# two minutes and restarts the backend when one appears.
 on:
   push:
     branches: [ master ]
-
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
-jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+concurrency:
+  group: publish-image
+  cancel-in-progress: true
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v3
-      
-      - name: Setup GIT
-        run: |
-          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
-          git config user.name "$GITHUB_ACTOR"
+      - uses: actions/checkout@v4
 
       - name: Use Node.js 20
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: yarn
 
       - name: Install dependencies
         run: yarn
-    
-      - run: ./deploy.sh
+
+      # The Dockerfile runs the compiled dist/app.js, so build it first.
+      - name: Compile TypeScript
+        run: yarn build
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/surgefm/v2land-redstone:latest
+            ghcr.io/surgefm/v2land-redstone:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
