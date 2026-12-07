@@ -1,7 +1,7 @@
 import { Auth, sequelize } from '@Models';
 import { oauth } from '@Configs';
 import { AuthService, ClientService, RecordService } from '@Services';
-import { hasS3, uploadFromUrl } from '@Services/UploadService';
+import { hasStorage, uploadFromUrl } from '@Services/UploadService';
 import { RedstoneRequest, RedstoneResponse } from '@Types';
 
 async function twitterRedirect(req: RedstoneRequest, res: RedstoneResponse) {
@@ -103,7 +103,7 @@ async function twitterRedirect(req: RedstoneRequest, res: RedstoneResponse) {
     const profile = { ...response };
 
     let avatar: string;
-    if (hasS3 && profile.avatar_hd) {
+    if (hasStorage && profile.avatar_hd) {
       avatar = await uploadFromUrl(profile.profile_image_url, '.jpg');
     }
 

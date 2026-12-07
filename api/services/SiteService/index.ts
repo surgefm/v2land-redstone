@@ -1,5 +1,5 @@
 import { Site, News, EventStackNews, Sequelize } from '@Models';
-import { uploadFromUrl, hasS3 } from '@Services/UploadService';
+import { uploadFromUrl, hasStorage } from '@Services/UploadService';
 import { Op } from 'sequelize';
 
 export async function findOrCreateBySourceName(
@@ -17,7 +17,7 @@ export async function findOrCreateBySourceName(
 
   if (existing) {
     // Backfill icon if site exists but has no icon yet
-    if (!existing.icon && hasS3) {
+    if (!existing.icon && hasStorage) {
       try {
         const domain = existing.domains?.[0] || new URL(articleUrl).hostname.replace(/^www\./, '');
         const faviconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
@@ -39,7 +39,7 @@ export async function findOrCreateBySourceName(
     homepage = url.origin;
     domain = url.hostname.replace(/^www\./, '');
 
-    if (hasS3) {
+    if (hasStorage) {
       const faviconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
       icon = await uploadFromUrl(faviconUrl, '.png');
     }
@@ -108,7 +108,7 @@ export async function ensureAllNewsHaveSiteIcons(): Promise<void> {
   }
 
   // Phase 3: fill icons for sites that were created without S3
-  if (hasS3) {
+  if (hasStorage) {
     const sitesWithoutIcons = await Site.findAll({
       where: { icon: { [Op.is]: null as any } },
     });

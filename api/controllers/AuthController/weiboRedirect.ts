@@ -2,7 +2,7 @@
 import { Auth, sequelize } from '@Models';
 import { oauth, globals } from '@Configs';
 import { RecordService, AuthService, ClientService } from '@Services';
-import { hasS3, uploadFromUrl } from '@Services/UploadService';
+import { hasStorage, uploadFromUrl } from '@Services/UploadService';
 import { RedstoneRequest, RedstoneResponse } from '@Types';
 import axios from 'axios';
 
@@ -90,7 +90,7 @@ async function weiboRedirect(req: RedstoneRequest, res: RedstoneResponse) {
     const profile = { ...data };
 
     let avatar: string;
-    if (hasS3 && profile.avatar_hd) {
+    if (hasStorage && profile.avatar_hd) {
       avatar = await uploadFromUrl(profile.avatar_hd, '.jpg');
     }
 

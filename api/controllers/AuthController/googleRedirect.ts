@@ -7,7 +7,7 @@ import { Auth, Client, sequelize } from '@Models';
 import { oauth } from '@Configs';
 import { RecordService, AuthService, ClientService } from '@Services';
 import { RedstoneRequest, RedstoneResponse } from '@Types';
-import { hasS3, uploadFromUrl } from '@Services/UploadService';
+import { hasStorage, uploadFromUrl } from '@Services/UploadService';
 import { charset } from '@Services/UtilService/generateRandomAlphabetString';
 
 async function googleRedirect(req: RedstoneRequest, res: RedstoneResponse) {
@@ -80,7 +80,7 @@ async function googleRedirect(req: RedstoneRequest, res: RedstoneResponse) {
     res.status(200).json(AuthService.sanitize(account));
   } else if (sameEmailClient) {
     sameEmailClient.emailVerified = true;
-    if (!sameEmailClient.avatar && hasS3 && profile.picture) {
+    if (!sameEmailClient.avatar && hasStorage && profile.picture) {
       const avatarUrl = profile.picture.replace('=s96-c', '=s512-c');
       sameEmailClient.avatar = await uploadFromUrl(avatarUrl, 'jpg');
     }
@@ -127,7 +127,7 @@ async function googleRedirect(req: RedstoneRequest, res: RedstoneResponse) {
     nickname = nickname.slice(0, 16);
 
     let avatar: string;
-    if (hasS3 && profile.picture) {
+    if (hasStorage && profile.picture) {
       const avatarUrl = profile.picture.replace('=s96-c', '=s512-c');
       avatar = await uploadFromUrl(avatarUrl, 'jpg');
     }

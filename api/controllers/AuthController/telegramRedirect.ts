@@ -57,7 +57,7 @@ async function telegramRedirect(req: RedstoneRequest, res: RedstoneResponse) {
   }
 
   let avatar: string;
-  if (UploadService.hasS3 && photo_url) {
+  if (UploadService.hasStorage && photo_url) {
     avatar = await UploadService.uploadFromUrl(photo_url, '.jpg');
   }
   const clientUsername = await ClientService.randomlyGenerateUsername(username);
