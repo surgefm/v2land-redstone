@@ -21,7 +21,6 @@
     "@socket.io/redis-adapter": "^7.1.0",
     "acl": "^0.4.11",
     "acl-sequelize": "^0.3.5",
-    "algoliasearch": "^4.13.0",
     "apple-signin-auth": "^1.5.1",
     "axios": "^0.21.2",
     "bcrypt": "^5.0.1",

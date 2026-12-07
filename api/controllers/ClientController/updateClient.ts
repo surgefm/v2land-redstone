@@ -56,8 +56,6 @@ async function updateClient(req: RedstoneRequest, res: RedstoneResponse) {
     message: '修改成功',
     client,
   });
-
-  ClientService.updateAlgoliaIndex({ clientId: client.id });
 }
 
 export default updateClient;

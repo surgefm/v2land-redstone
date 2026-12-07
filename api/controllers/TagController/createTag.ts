@@ -40,8 +40,6 @@ async function createTag(req: RedstoneRequest, res: RedstoneResponse) {
       tag,
     });
   });
-
-  TagService.updateAlgoliaIndex({ tagId: tag.id });
 }
 
 export default createTag;

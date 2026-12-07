@@ -50,7 +50,6 @@ async function createEvent(req: RedstoneRequest, res: RedstoneResponse) {
   });
 
   NotificationService.notifyWhenEventCreated(event, req.session.clientId);
-  EventService.updateAlgoliaIndex({ event });
 }
 
 export default createEvent;

@@ -4,7 +4,6 @@ import getAllChildTags from './getAllChildTags';
 import removeCurator from './removeCurator';
 import getTagHierarchyPath from './getTagHierarchyPath';
 import propagateHierarchyChange from './propagateHierarchyChange';
-import updateAlgoliaIndex from './updateAlgoliaIndex';
 
 export {
   addCuration,
@@ -13,5 +12,4 @@ export {
   getTagHierarchyPath,
   propagateHierarchyChange,
   removeCurator,
-  updateAlgoliaIndex,
 };

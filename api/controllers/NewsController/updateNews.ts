@@ -129,8 +129,6 @@ async function updateNews(req: RedstoneRequest, res: RedstoneResponse) {
       news,
     });
   });
-
-  NewsService.updateAlgoliaIndex({ newsId: id });
 }
 
 export default updateNews;

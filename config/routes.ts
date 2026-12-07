@@ -87,6 +87,7 @@ export default {
 
   'POST /upload': 'UploadController.upload',
 
+  'GET /search/quick': 'SearchController.quickSearch',
   'GET /search': 'SearchController.keywordSearch',
 
   'POST /tag/list': 'TagController.getTagList',

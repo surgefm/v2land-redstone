@@ -121,6 +121,7 @@ export default {
 
   SearchController: {
     'keywordSearch': true,
+    'quickSearch': true,
     '*': false,
   },
 

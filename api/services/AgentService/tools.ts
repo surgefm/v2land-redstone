@@ -3,7 +3,7 @@ import { randomUUID } from 'crypto';
 import { Client, Event, News, Stack, EventStackNews, AgentStatus, Subscription, sequelize } from '@Models';
 import * as EventService from '@Services/EventService';
 import * as StackService from '@Services/StackService';
-import * as AlgoliaService from '@Services/AlgoliaService';
+import * as SearchService from '@Services/SearchService';
 import * as RecordService from '@Services/RecordService';
 import * as ChatService from '@Services/ChatService';
 import * as RedisService from '@Services/RedisService';
@@ -841,7 +841,8 @@ async function removeNewsFromStack(
 async function searchEventsInDb(
   args: { query: string; page?: number },
 ): Promise<string> {
-  const hits = await AlgoliaService.searchEvents(args.query, args.page ?? 1) as any[];
+  const page = Math.max(1, args.page ?? 1);
+  const hits = await SearchService.searchEvents(args.query, { limit: 20, offset: (page - 1) * 20 });
 
   return JSON.stringify({
     results: hits,

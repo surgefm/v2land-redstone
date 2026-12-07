@@ -3,7 +3,6 @@ import { StackObj } from '@Types';
 import * as NotificationService from '../NotificationService';
 import * as RecordService from '../RecordService';
 import addEvent from './addEvent';
-import updateAlgoliaIndex from './updateAlgoliaIndex';
 import { Transaction } from 'sequelize/types';
 
 async function updateStack({ id = -1, data = {}, clientId, transaction }: {
@@ -109,7 +108,6 @@ async function updateStack({ id = -1, data = {}, clientId, transaction }: {
       NotificationService.notifyWhenStackStatusChanged(oldStack, stack, clientId);
     }
 
-    updateAlgoliaIndex({ stackId: stack.id });
   });
 
   return {

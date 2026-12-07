@@ -5,7 +5,6 @@ import getEventsClientContributedTo from './getEventsClientContributedTo';
 import randomlyGenerateUsername from './randomlyGenerateUsername';
 import sanitizeClient, { sanitizedFields } from './sanitizeClient';
 import tokenGenerator from './tokenGenerator';
-import updateAlgoliaIndex from './updateAlgoliaIndex';
 import updateElasticsearchIndex from './updateElasticsearchIndex';
 import validatePassword from './validatePassword';
 import validateSettings from './validateSettings';
@@ -19,7 +18,6 @@ export {
   sanitizeClient,
   sanitizedFields,
   tokenGenerator,
-  updateAlgoliaIndex,
   updateElasticsearchIndex,
   validatePassword,
   validateSettings,

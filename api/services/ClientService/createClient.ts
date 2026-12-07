@@ -7,7 +7,6 @@ import * as UtilService from '../UtilService';
 import * as RedisService from '../RedisService';
 import * as EmailService from '../EmailService';
 import tokenGenerator from './tokenGenerator';
-import updateAlgoliaIndex from './updateAlgoliaIndex';
 
 type UserData = {
   username: string;
@@ -84,7 +83,6 @@ async function createClient({
     }
   }, transaction);
 
-  updateAlgoliaIndex({ clientId: client.id, transaction });
   await RedisService.set(RedisService.getClientIdKey(client.username), client.id);
 
   return client;
